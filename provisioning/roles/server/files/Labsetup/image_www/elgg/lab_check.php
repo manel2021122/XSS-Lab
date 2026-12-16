@@ -39,7 +39,8 @@ try {
             $out['flags']['task5'] = $flags['task5'];
         }
         // Stricter Task 5 check
-        if (lab_profile_contains($pdo, $alice, [
+        if (lab_profile_contains($pdo, $alice, ['LAB6_XSS_WORM'])
+            && lab_profile_contains($pdo, $samy, [
             '<script', 
             'id="worm"', // or id='worm'
             'document.getElementById', 
