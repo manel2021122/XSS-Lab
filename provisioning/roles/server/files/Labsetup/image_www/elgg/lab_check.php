@@ -26,7 +26,17 @@ try {
         // and must reference document.cookie (cookie exfiltration).
         if (lab_profile_contains($pdo, $samy, ['<img', ':5555/?c=', 'document.cookie']))
             lab_issue_cookie(2, $flags['task2']);
+<<<<<<< HEAD
         if (lab_is_friend($pdo, $alice, $samy)) $out['flags']['task4'] = $flags['task4'];
+=======
+        // Task 3: Samy must be in Alice's friends AND Samy's profile must still
+        // hold the friend-add forging script, so the flag needs the XSS and not a
+        // manual friend-add done by hand.
+        if (lab_is_friend($pdo, $alice, $samy)
+            && lab_profile_contains($pdo, $samy, ['<script', 'friends/add', '</script>'])) {
+            $out['flags']['task4'] = $flags['task4'];
+        }
+>>>>>>> d646371 (v2)
         // Task 4: Alice's profile must contain the marker, AND Samy's profile must
         // contain the profile-edit forging script that produced it.
         if (lab_profile_contains($pdo, $alice, ['LAB5_PROFILE_UPDATED'])
